@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback | Spielezimmer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #101010;
+    color: #f3f3f3;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 580px;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.back {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back:hover {
+    color: #f28c28;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 25px 0 10px;
+}
+
+.subtitle {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.form {
+    background: #1b1b1b;
+    border: 1px solid #303030;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.field {
+    margin-bottom: 23px;
+}
+
+input, textarea, select {
+    width: 100%;
+    background: #252525;
+    color: white;
+    border: 1px solid #383838;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #f28c28;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #252525;
+}
+
+.optional {
+    color: #888;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    border: none;
+    background: #f28c28;
+    color: #151515;
+    padding: 16px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff9f42;
+    transform: translateY(-2px);
+}
+
+.notice {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.5;
+    margin-top: 17px;
+    text-align: center;
+}
+
+.success {
+    display: none;
+    background: #1e3327;
+    border: 1px solid #315a40;
+    color: #a9e5bb;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+@media(max-width: 450px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .form {
+        padding: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <a href="index.html" class="back">← Zurück zur Website</a>
+
+        <h1>Dein Feedback.</h1>
+
+        <div class="subtitle">
+            Eine Idee, einen Fehler entdeckt oder einfach etwas loswerden?
+            Ich freue mich über jede Nachricht!
+        </div>
+    </div>
+
+    <form class="form"
+          action="https://formsubmit.co/rats.spiele@gmail.de"
+          method="POST">
+
+        <input type="hidden" name="_subject"
+               value="Neues Feedback zur Spielewebsite">
+
+        <input type="hidden" name="_captcha" value="true">
+
+        <input type="hidden" name="_template" value="table">
+
+        <input type="hidden" name="_next"
+               value="https://claaswilkens.store">
+
+        <div class="field">
+            <label for="category">Worum geht es?</label>
+
+            <select id="category" name="Kategorie" required>
+                <option value="" disabled selected>
+                    Kategorie auswählen
+                </option>
+                <option>🎮 Neue Spielidee</option>
+                <option>🐛 Fehler oder Bug</option>
+                <option>💡 Verbesserungsvorschlag</option>
+                <option>❤️ Lob oder Dankeschön</option>
+                <option>🌐 Allgemeine Rückmeldung</option>
+                <option>❓ Sonstiges</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="subject">Betreff</label>
+            <input
+                type="text"
+                id="subject"
+                name="Betreff"
+                placeholder="Worum geht es genau?"
+                maxlength="120"
+                required>
+        </div>
+
+        <div class="field">
+            <label for="message">Deine Nachricht</label>
+
+            <textarea
+                id="message"
+                name="Nachricht"
+                placeholder="Schreib einfach drauflos..."
+                minlength="5"
+                maxlength="5000"
+                required></textarea>
+        </div>
+
+        <div class="field">
+            <label for="email">
+                Deine E-Mail-Adresse
+                <span class="optional">(optional)</span>
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="E-Mail des Absenders"
+                placeholder="name@example.com">
+        </div>
+
+        <button type="submit">
+            Nachricht absenden →
+        </button>
+
+        <div class="notice">
+            Deine Nachricht wird direkt an den Betreiber der
+            Spielewebsite übermittelt.
+        </div>
+
+    </form>
+
+    <div class="success" id="success">
+        ✓ Vielen Dank! Deine Nachricht wurde versendet.
+    </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+if (params.get("success") === "1") {
+    document.getElementById("success").style.display = "block";
+}
+</script>
+
+</body>
+</html>
